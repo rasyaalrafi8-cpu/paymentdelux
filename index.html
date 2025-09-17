@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Delux</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(25, 25, 25, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa8a8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .header p {
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        .payment-method {
+            background: rgba(35, 35, 35, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .payment-method:hover {
+            transform: translateY(-5px);
+        }
+        
+        .method-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .dana .logo {
+            background: linear-gradient(45deg, #008fe5, #00b4b3);
+            color: white;
+        }
+        
+        .gopay .logo {
+            background: linear-gradient(45deg, #00a650, #00e676);
+            color: white;
+        }
+        
+        .method-header h2 {
+            font-size: 18px;
+        }
+        
+        .account-number {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .number {
+            font-family: monospace;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .payment-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .dana-btn {
+            background: linear-gradient(45deg, #008fe5, #00b4b3);
+            color: white;
+        }
+        
+        .gopay-btn {
+            background: linear-gradient(45deg, #00a650, #00e676);
+            color: white;
+        }
+        
+        .payment-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .payment-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .icon {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: rgba(35, 35, 35, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Payment Gateway</h1>
+            <p>Pilih metode pembayaran yang kamu inginkan</p>
+        </div>
+        
+        <div class="payment-method dana">
+            <div class="method-header">
+                <div class="logo">D</div>
+                <h2>DANA</h2>
+            </div>
+            <div class="account-number">
+                <span class="number">088271228064</span>
+                <button class="copy-btn" onclick="copyToClipboard('088271228064', 'DANA')">Salin</button>
+            </div>
+            <button class="payment-btn dana-btn" onclick="handlePayment('DANA')">
+                <span class="icon">→</span> Bayar dengan DANA
+            </button>
+        </div>
+        
+        <div class="payment-method gopay">
+            <div class="method-header">
+                <div class="logo">G</div>
+                <h2>GOPAY</h2>
+            </div>
+            <div class="account-number">
+                <span class="number">088271228064</span>
+                <button class="copy-btn" onclick="copyToClipboard('088271228064', 'GOPAY')">Salin</button>
+            </div>
+            <button class="payment-btn gopay-btn" onclick="handlePayment('GOPAY')">
+                <span class="icon">→</span> Bayar dengan GOPAY
+            </button>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        Nomor berhasil disalin!
+    </div>
+
+    <script>
+        function copyToClipboard(text, method) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification(`Nomor ${method} berhasil disalin!`);
+            }).catch(err => {
+                showNotification('Gagal menyalin nomor');
+                console.error('Error copying text: ', err);
+            });
+        }
+        
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        function handlePayment(method) {
+            showNotification(`Membuka aplikasi ${method}...`);
+            // Di sini bisa ditambahkan logika redirect ke aplikasi atau halaman pembayaran
+        }
+    </script>
+</body>
+</html>
